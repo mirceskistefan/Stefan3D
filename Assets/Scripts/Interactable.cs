@@ -1,22 +1,16 @@
 using UnityEngine;
 
-/*	
-	This component is for all objects that the player can
-	interact with such as enemies, items etc. It is meant
-	to be used as a base class.
-*/
 
 public class Interactable : MonoBehaviour
 {
 
-    public float radius = 3f;              
-    public Transform interactionTransform;  
+    public float radius = 3f;               
+    public Transform interactionTransform;
 
-    bool isFocus = false;   
-    Transform player;     
+    bool isFocus = false;
+    Transform player;    
 
-    bool hasInteracted = false; 
-
+    bool hasInteracted = false;
     public virtual void Interact()
     {
 

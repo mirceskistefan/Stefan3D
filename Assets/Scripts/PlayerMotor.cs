@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
+
 [RequireComponent(typeof(NavMeshAgent))]
 public class PlayerMotor : MonoBehaviour
 {
@@ -15,11 +16,6 @@ public class PlayerMotor : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
     }
 
-    public void MoveToPoint (Vector3 point)
-    {
-        agent.SetDestination(point);
-    }
-
     void Update()
     {
         if (target != null)
@@ -29,12 +25,17 @@ public class PlayerMotor : MonoBehaviour
         }
     }
 
-    public void FollowTarget (Interactable newTarget)
+    public void MoveToPoint(Vector3 point)
+    {
+        agent.SetDestination(point);
+    }
+
+    public void FollowTarget(Interactable newTarget)
     {
         agent.stoppingDistance = newTarget.radius * .8f;
         agent.updateRotation = false;
 
-        target = newTarget.transform; 
+        target = newTarget.interactionTransform;
     }
 
     public void StopFollowingTarget()
@@ -45,10 +46,11 @@ public class PlayerMotor : MonoBehaviour
         target = null;
     }
 
-    void FaceTarget ()
+    void FaceTarget()
     {
         Vector3 direction = (target.position - transform.position).normalized;
         Quaternion lookRotation = Quaternion.LookRotation(new Vector3(direction.x, 0f, direction.z));
         transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 5f);
     }
+
 }

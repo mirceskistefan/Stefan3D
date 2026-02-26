@@ -1,5 +1,7 @@
-using Unity.VisualScripting;
+using UnityEngine.EventSystems;
 using UnityEngine;
+
+/* Controls the player. Here we choose our "focus" and where to move. */
 
 [RequireComponent(typeof(PlayerMotor))]
 public class PlayerController : MonoBehaviour
@@ -12,7 +14,6 @@ public class PlayerController : MonoBehaviour
     Camera cam;
     PlayerMotor motor;
 
-
     void Start()
     {
         cam = Camera.main;
@@ -21,6 +22,10 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+
+       // if (EventSystem.current.IsPointerOverGameObject())
+       //     return;
+
         if (Input.GetMouseButtonDown(0))
         {
             Ray ray = cam.ScreenPointToRay(Input.mousePosition);
@@ -29,8 +34,7 @@ public class PlayerController : MonoBehaviour
             if (Physics.Raycast(ray, out hit, 100, movementMask))
             {
                 motor.MoveToPoint(hit.point);
-
-                RemoveFocus();  
+                RemoveFocus();
             }
         }
 
@@ -46,14 +50,13 @@ public class PlayerController : MonoBehaviour
                 {
                     SetFocus(interactable);
                 }
-
             }
         }
     }
 
-    void SetFocus (Interactable newFocus)
+    void SetFocus(Interactable newFocus)
     {
-        if (newFocus != focus) 
+        if (newFocus != focus)
         {
             if (focus != null)
                 focus.OnDefocused();
@@ -63,14 +66,13 @@ public class PlayerController : MonoBehaviour
         }
 
         newFocus.OnFocused(transform);
-        
     }
 
-    void RemoveFocus ()
+    void RemoveFocus()
     {
         if (focus != null)
             focus.OnDefocused();
-        
+
         focus = null;
         motor.StopFollowingTarget();
     }
